@@ -1,0 +1,214 @@
+{
+  "version": 2,
+  "updatedAt": "2026-12-21T17:24:23.873Z",
+  "event": {
+    "name": "Chuyến Tàu Tất Niên 2026 → 2027",
+    "shortName": "Tất Niên 2026 → 2027",
+    "organizer": "Phòng Công Nghệ & Sản Phẩm",
+    "tagline": "Cùng nhìn lại một năm rực rỡ, giữ chặt khoảnh khắc gắn kết và tăng tốc tiến vào năm mới 2027!",
+    "startTime": "2027-01-22T18:00",
+    "endTime": "2027-01-22T22:00",
+    "venueName": "Sảnh Starlight — Khách sạn Equatorial TP.HCM",
+    "venueAddress": "242 Trần Bình Trọng, Phường 4, Quận 5, TP. Hồ Chí Minh",
+    "mapUrl": "https://maps.google.com/?q=Equatorial+Ho+Chi+Minh+City",
+    "parkingNote": "Gửi xe miễn phí tại hầm B1 & B2 (cổng đường Trần Bình Trọng). Vui lòng lấy phiếu tại quầy Check-in Toa 0 để được miễn phí khi ra về.",
+    "checkinNote": "Mở cửa đón khách từ 17:30. Mỗi khách nhận 1 vé tàu lưu niệm kèm số may mắn rút thăm lì xì.",
+    "greetingTitle": "Chào mừng hành khách lên chuyến tàu đặc biệt cuối năm!",
+    "greetingBody": "Năm 2026 đã đi qua với thật nhiều cột mốc đáng nhớ — những đêm chạy deadline sát cánh, những lần ra mắt sản phẩm hồi hộp và cả những tiếng cười vỡ òa sau mỗi buổi tổng kết. Chuyến tàu Tất Niên 2026 → 2027 là dịp để cả team tạm gác bàn phím, nâng ly cảm ơn nhau và cùng nạp đầy năng lượng cho hành trình rực rỡ phía trước.",
+    "spiritBadge": "Gắn kết • Bứt phá • Rực rỡ",
+    "heroImageUrl": "",
+    "heroImageAlt": "Ảnh kỷ niệm Chuyến tàu Tất Niên 2026 → 2027",
+    "heroImageMode": "combined",
+    "highlights": [
+      {
+        "title": "Ga Ký Ức 2026",
+        "description": "Thước phim recap những khoảnh khắc chân thật nhất, giải thưởng đồng đội vui nhộn và bức tường ảnh polaroid."
+      },
+      {
+        "title": "Bàn Tiệc & Âm Nhạc",
+        "description": "Thực đơn Á – Âu chọn lọc, khu mocktail/cocktail đón xuân và sân khấu acoustic sôi động xuyên suốt buổi tối."
+      },
+      {
+        "title": "Lì Xì Lộc Xuân 2027",
+        "description": "Vòng quay may mắn trên vé tàu với tổng giá trị quà tặng hấp dẫn và phong bao lì xì bất ngờ cho mọi hành khách."
+      }
+    ]
+  },
+  "dressCode": {
+    "summary": "Lên đồ trẻ trung, có điểm nhấn đỏ cam hoặc vàng ánh kim để lên ảnh thật rực rỡ dưới ánh đèn ga đêm.",
+    "colors": [
+      {
+        "name": "Xanh Đêm Sâu",
+        "hex": "#0F1733",
+        "note": "Nền chủ đạo, lịch lãm & dễ phối"
+      },
+      {
+        "name": "Đỏ Cam Rực Rỡ",
+        "hex": "#FF5A36",
+        "note": "Điểm nhấn năng động đón Tết"
+      },
+      {
+        "name": "Vàng Neon Dịu",
+        "hex": "#FFD166",
+        "note": "Phụ kiện, cà vạt, khuyên tai"
+      },
+      {
+        "name": "Trắng Kem Ấm",
+        "hex": "#FFF8EC",
+        "note": "Sơ mi, đầm hoặc áo khoác ngoài"
+      }
+    ],
+    "outfits": [
+      {
+        "id": "of-1",
+        "gender": "nam",
+        "style": "nang-dong",
+        "title": "Smart-Streetwear Ga Đêm",
+        "description": "Áo thun cổ tròn trắng kem phối jacket bomber xanh navy, quần tây ống suông và sneaker trắng.",
+        "tip": "Thêm vớ hoặc pin cài áo đỏ cam để bắt trọn vibe chuyến tàu."
+      },
+      {
+        "id": "of-2",
+        "gender": "nu",
+        "style": "nang-dong",
+        "title": "Chic Năng Động Đón Xuân",
+        "description": "Chân váy midi xếp ly vàng đồng hoặc kem, áo len dệt kim đỏ cam và boots cổ thấp.",
+        "tip": "Túi mini ánh kim giúp outfit sáng bừng khi chụp góc booth đèn lồng."
+      },
+      {
+        "id": "of-3",
+        "gender": "nam",
+        "style": "lich-su",
+        "title": "Modern Classic Tối Giản",
+        "description": "Blazer tím than/xanh đen khoác ngoài sơ mi trắng kem, quần âu tối màu và giày loafer.",
+        "tip": "Khăn túi (pocket square) màu cam đất hoặc vàng nhạt là điểm cộng tinh tế."
+      },
+      {
+        "id": "of-4",
+        "gender": "nu",
+        "style": "lich-su",
+        "title": "Thanh Lịch Tiệc Tối",
+        "description": "Đầm slip dress hoặc jumpsuit lụa xanh đêm sâu kèm áo khoác tweed kem nhẹ nhàng.",
+        "tip": "Chọn khuyên tai vàng bản nhỏ và giày gót nhọn để tôn dáng gọn gàng."
+      },
+      {
+        "id": "of-5",
+        "gender": "nam",
+        "style": "noi-bat",
+        "title": "Tâm Điểm Sân Khấu 2027",
+        "description": "Áo sơ mi satin đỏ cam hoặc burgundy mở cổ, phối blazer đen và phụ kiện dây xích/đồng hồ mặt vàng.",
+        "tip": "Tự tin lên sân khấu nhận giải hoặc bốc thăm lì xì cực ăn ảnh."
+      },
+      {
+        "id": "of-6",
+        "gender": "nu",
+        "style": "noi-bat",
+        "title": "Sparkle Xuân Đinh Mùi",
+        "description": "Đầm kim tuyến nhẹ tông vàng champagne hoặc đỏ cam san hô kết hợp clutch dự tiệc.",
+        "tip": "Layout makeup căng bóng tông đào cam sẽ rất hợp ánh đèn ấm trong sảnh."
+      }
+    ]
+  },
+  "schedule": [
+    {
+      "id": "sc-1",
+      "time": "17:30 – 18:15",
+      "title": "Check-in & Lên Tàu",
+      "tag": "Đón khách",
+      "note": "Nhận vé tàu số may mắn, chụp ảnh booth Ga Đêm 2026 và thưởng thức đồ uống chào mừng."
+    },
+    {
+      "id": "sc-2",
+      "time": "18:15 – 18:45",
+      "title": "Khai Tiệc & Phát Biểu",
+      "tag": "Khai tiệc",
+      "note": "Hồi còi khởi hành chuyến tàu, chiếu video tổng kết 2026 và nâng ly khai tiệc năm mới."
+    },
+    {
+      "id": "sc-3",
+      "time": "18:45 – 19:45",
+      "title": "Tiệc Tối & Vinh Danh",
+      "tag": "Ẩm thực",
+      "note": "Dùng bữa tối thân mật kết hợp trao các giải thưởng đồng đội sáng tạo nhất năm."
+    },
+    {
+      "id": "sc-4",
+      "time": "19:45 – 20:30",
+      "title": "Giao Lưu & Minigame",
+      "tag": "Giao lưu",
+      "note": "Trò chơi đồng đội siêu vui, acoustic live và phần giao lưu ca hát mở sân khấu."
+    },
+    {
+      "id": "sc-5",
+      "time": "20:30 – 21:15",
+      "title": "Rút Thăm Lì Xì Lộc Xuân",
+      "tag": "Điểm nhấn",
+      "note": "Quay số trực tiếp theo mã vé tàu với hàng loạt phần quà công nghệ và bao lì xì vàng."
+    },
+    {
+      "id": "sc-6",
+      "time": "21:15 – 22:00",
+      "title": "Chụp Ảnh Tập Thể & Hạ Ga",
+      "tag": "Kết thúc",
+      "note": "Lưu giữ khoảnh khắc toàn đội, phát quà lưu niệm và gửi lời chúc Tết Đinh Mùi 2027."
+    }
+  ],
+  "employees": [
+    {
+      "maNV": "NV001",
+      "hoTen": "Nguyễn Minh Anh",
+      "tenTiengAnh": "Mia",
+      "boPhan": "Frontend Engineering",
+      "loiNhan": "Cảm ơn Minh Anh vì những giao diện mượt mà và tinh thần tỉ mỉ suốt năm 2026. Chúc bạn bước sang năm 2027 thật nhiều cảm hứng sáng tạo, luôn rạng rỡ và bứt phá mạnh mẽ!"
+    },
+    {
+      "maNV": "NV002",
+      "hoTen": "Vũ Quang Nam",
+      "tenTiengAnh": "Peter",
+      "boPhan": "Backend & Cloud",
+      "loiNhan": "Hệ thống chạy êm ru cả mùa cao điểm là nhờ đôi tay vững vàng của Quang Nam (Peter). Chúc anh một năm mới code không bug, deploy một phát ăn ngay và sức khỏe dồi dào!"
+    },
+    {
+      "maNV": "NV003",
+      "hoTen": "Lê Thảo Vy",
+      "tenTiengAnh": "Chloe",
+      "boPhan": "Product Design (UI/UX)",
+      "loiNhan": "Mỗi màn hình sản phẩm đều có dấu ấn tinh tế của Thảo Vy. Chúc bạn năm 2027 ngập tràn ý tưởng mới, luôn bình an, vui vẻ và thật nhiều chuyến đi đáng nhớ!"
+    },
+    {
+      "maNV": "NV004",
+      "hoTen": "Phạm Quốc Bảo",
+      "tenTiengAnh": "Ben",
+      "boPhan": "QA & Automation",
+      "loiNhan": "Cảm ơn Quốc Bảo đã luôn là tấm lá chắn chắc chắn trước mỗi bản phát hành. Chúc Bảo năm mới 2027 gặp thật nhiều may mắn, tài lộc hanh thông và bách phát bách trúng đêm rút thăm!"
+    },
+    {
+      "maNV": "NV005",
+      "hoTen": "Võ Ngọc Hân",
+      "tenTiengAnh": "Hannah",
+      "boPhan": "Product Management",
+      "loiNhan": "Cảm ơn Ngọc Hân luôn giữ nhịp cho cả đội giữa hàng tá mục tiêu lớn. Chúc bạn sang năm 2027 vạn sự thuận lợi, mỗi roadmap đều về đích sớm và nhiều niềm vui mới!"
+    },
+    {
+      "maNV": "NV006",
+      "hoTen": "Đặng Gia Huy",
+      "tenTiengAnh": "Kevin",
+      "boPhan": "Mobile Engineering",
+      "loiNhan": "Từ iOS đến Android đều mượt nhờ sự kiên nhẫn của Gia Huy. Chúc Huy năm mới 2027 sức khỏe bền bỉ, tinh thần luôn cháy và đạt được mọi mục tiêu cá nhân!"
+    },
+    {
+      "maNV": "NV007",
+      "hoTen": "Bùi Khánh Linh",
+      "tenTiengAnh": "Lynn",
+      "boPhan": "Data & Analytics",
+      "loiNhan": "Những con số biết nói của Khánh Linh đã giúp team đi đúng hướng suốt cả năm. Chúc Linh đón Tết Đinh Mùi thật ấm áp, hạnh phúc và rực rỡ như chính nụ cười của bạn!"
+    },
+    {
+      "maNV": "NV008",
+      "hoTen": "Hoàng Đức Thịnh",
+      "tenTiengAnh": "Lucas",
+      "boPhan": "DevOps & SRE",
+      "loiNhan": "Cảm ơn Đức Thịnh vì luôn sẵn sàng trực chiến giữ cho dịch vụ ổn định 24/7. Chúc anh năm 2027 thật nhiều thời gian nghỉ ngơi chất lượng, an khang thịnh vượng!"
+    }
+  ]
+}

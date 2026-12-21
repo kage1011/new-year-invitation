@@ -1,0 +1,288 @@
+/* tokens.css — Biến màu sắc, phông chữ tiếng Việt (Be Vietnam Pro) và reset chung */
+
+:root {
+  /* Bảng màu chủ đạo: Xanh đêm sâu / Tím than + Đỏ cam + Vàng neon dịu + Trắng kem */
+  --bg-deep: #0b1021;
+  --bg-night: #111833;
+  --bg-card: rgba(22, 30, 62, 0.82);
+  --bg-card-strong: #171f42;
+  --bg-card-soft: rgba(255, 248, 236, 0.06);
+
+  --accent-coral: #ff5a36;
+  --accent-coral-hover: #ff714f;
+  --accent-coral-soft: rgba(255, 90, 54, 0.16);
+  --accent-gold: #ffd166;
+  --accent-gold-soft: rgba(255, 209, 102, 0.16);
+  --accent-violet: #8b7cf6;
+
+  --text-cream: #fff8ec;
+  --text-secondary: #cfd6ef;
+  --text-muted: #98a4cd;
+  --text-dark: #0e1429;
+
+  --border-subtle: rgba(255, 248, 236, 0.12);
+  --border-gold: rgba(255, 209, 102, 0.34);
+  --border-coral: rgba(255, 90, 54, 0.38);
+
+  --shadow-card: 0 20px 50px rgba(4, 7, 18, 0.45), inset 0 1px 0 rgba(255, 248, 236, 0.08);
+  --shadow-glow-gold: 0 0 28px rgba(255, 209, 102, 0.22);
+  --shadow-glow-coral: 0 10px 28px rgba(255, 90, 54, 0.35);
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --nav-height: 76px;
+  --rail-height: 52px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background: var(--bg-deep);
+  color: var(--text-cream);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Focus ring rõ ràng cho keyboard accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+/* Nút bấm dùng chung */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ff6b42 0%, #ff4f33 100%);
+  color: #fff8ec;
+  box-shadow: var(--shadow-glow-coral);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #ff7c56 0%, #ff5c3d 100%);
+  box-shadow: 0 12px 32px rgba(255, 90, 54, 0.48);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #ffe28c 0%, #ffd166 100%);
+  color: var(--text-dark);
+  box-shadow: var(--shadow-glow-gold);
+}
+
+.btn-gold:hover {
+  background: linear-gradient(135deg, #ffeaad 0%, #ffd97d 100%);
+}
+
+.btn-ghost {
+  background: rgba(255, 248, 236, 0.06);
+  color: var(--text-cream);
+  border-color: var(--border-subtle);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 248, 236, 0.12);
+  border-color: var(--border-gold);
+}
+
+.btn-danger {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.btn-danger:hover {
+  background: rgba(239, 68, 68, 0.25);
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 248, 236, 0.06);
+  color: var(--text-cream);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 209, 102, 0.14);
+  border-color: var(--border-gold);
+  color: var(--accent-gold);
+}
+
+.icon-btn.is-active {
+  background: rgba(255, 209, 102, 0.2);
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+/* Badge / nhãn */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold);
+  border: 1px solid var(--border-gold);
+}
+
+.badge-coral {
+  background: var(--accent-coral-soft);
+  color: #ffb09c;
+  border-color: var(--border-coral);
+}
+
+/* Toast thông báo */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+}
+
+.toast-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(18, 25, 52, 0.96);
+  border: 1px solid var(--border-gold);
+  color: var(--text-cream);
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.toast-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  flex-shrink: 0;
+}
+
+.toast-success .toast-dot {
+  background: #4ade80;
+}
+
+.toast-error {
+  border-color: rgba(248, 113, 113, 0.55);
+}
+
+.toast-error .toast-dot {
+  background: #f87171;
+}
+
+.toast-warning .toast-dot {
+  background: #fb923c;
+}
+
+/* Tôn trọng người dùng hạn chế chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
