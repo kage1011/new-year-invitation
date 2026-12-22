@@ -507,6 +507,15 @@
   border: 1px solid rgba(255, 209, 102, 0.22);
 }
 
+.team-hanging-photos{position:relative;z-index:4;grid-column:1/-1;display:flex;justify-content:flex-end;gap:clamp(10px,2vw,24px);height:0;margin-top:-28px;padding-right:4%;pointer-events:none}
+.team-hanging-photo{position:relative;margin:0;padding:6px 6px 14px;background:#fff8ec;border-radius:3px;box-shadow:0 8px 18px #07102455;transform-origin:50% -12px;animation:team-photo-sway 3.8s ease-in-out infinite;animation-delay:var(--photo-delay,0s)}
+.team-hanging-photo img{display:block;width:clamp(54px,6vw,78px);height:clamp(44px,5vw,62px);object-fit:cover}
+.team-photo-string{position:absolute;width:2px;height:14px;background:var(--accent-gold);left:50%;top:-13px}
+.team-hanging-photo-2{margin-top:12px}.team-hanging-photo-3{margin-top:3px}
+@keyframes team-photo-sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){.team-hanging-photo{animation:none}}
+@media(max-width:768px){.team-hanging-photos{margin-top:-14px;padding-right:0;gap:8px}.team-hanging-photo{padding:4px 4px 10px}.team-hanging-photo img{width:clamp(42px,15vw,64px);height:clamp(36px,12vw,52px)}}
+
 .locomotive-svg {
   width: 100%;
   max-width: 500px;

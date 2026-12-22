@@ -36,6 +36,8 @@ export interface EventInfo {
   heroImageAlt?: string;
   /** Cách hiển thị: 'combined' (kết hợp với tàu SVG) hoặc 'replace' (thay thế minh họa đầu tàu) */
   heroImageMode?: HeroImageMode;
+  /** Tối đa 3 ảnh team treo trang trí ở mục Khởi đầu. */
+  teamPhotos?: string[];
 }
 
 export interface ColorSwatch {

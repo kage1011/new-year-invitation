@@ -35,12 +35,17 @@ function renderHeroVisualContent(event) {
 }
 export function renderHeroCar(event) {
     const dt = formatVietnameseDateTime(event.startTime);
+    const teamPhotos = (event.teamPhotos || []).slice(0, 3).map((url, i) => {
+        const safe = sanitizeImageSrc(url);
+        return safe ? `<figure class="team-hanging-photo team-hanging-photo-${i + 1}" style="--photo-delay:${i * -0.7}s"><span class="team-photo-string"></span><img src="${escapeHtml(safe)}" alt="Ảnh kỷ niệm tập thể ${i + 1}" loading="lazy" /></figure>` : '';
+    }).join('');
     return `
     <section class="train-car" id="car-0" data-car-index="0" aria-label="Đầu tàu - Mở đầu">
       <div class="car-inner">
         <div class="carriage-shell">
           <div class="car-blossom-deco" style="top:0;right:26px;opacity:0.65;">${renderLanternSvg(36)}</div>
           <div class="hero-layout">
+            ${teamPhotos ? `<div class="team-hanging-photos" aria-label="Ảnh kỷ niệm của đội ngũ">${teamPhotos}</div>` : ''}
             <div>
               <div class="hero-eyebrow-row">
                 <span class="badge">${ICONS.sparkles} ${escapeHtml(event.organizer || 'Ban Tổ Chức')}</span>

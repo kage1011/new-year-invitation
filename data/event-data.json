@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-21T17:24:23.873Z",
+  "updatedAt": "2026-12-22T17:39:53.166Z",
   "event": {
     "name": "Chuyến Tàu Tất Niên 2026 → 2027",
     "shortName": "Tất Niên 2026 → 2027",
@@ -19,6 +19,10 @@
     "heroImageUrl": "",
     "heroImageAlt": "Ảnh kỷ niệm Chuyến tàu Tất Niên 2026 → 2027",
     "heroImageMode": "combined",
+    "teamPhotos": [
+      "/uploads/hero-1797960582682-4ae8ff85.webp",
+      "/uploads/hero-1797961184500-bd2351fe.webp"
+    ],
     "highlights": [
       {
         "title": "Ga Ký Ức 2026",

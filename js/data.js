@@ -27,6 +27,7 @@ export const DEFAULT_DATA = {
         heroImageUrl: '',
         heroImageAlt: 'Ảnh kỷ niệm Chuyến tàu Tất Niên 2026 → 2027',
         heroImageMode: 'combined',
+        teamPhotos: [],
         highlights: [
             {
                 title: 'Ga Ký Ức 2026',
@@ -391,6 +392,7 @@ export function mergeWithDefaults(partial) {
             ...DEFAULT_DATA.event,
             ...partial.event,
             heroImageMode: partial.event.heroImageMode === 'replace' ? 'replace' : 'combined',
+            teamPhotos: Array.isArray(partial.event.teamPhotos) ? partial.event.teamPhotos.filter((url) => typeof url === 'string').slice(0, 3) : [],
             highlights: Array.isArray(partial.event.highlights) && partial.event.highlights.length > 0
                 ? partial.event.highlights
                 : cloneData(DEFAULT_DATA.event.highlights)

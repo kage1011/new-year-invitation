@@ -169,6 +169,14 @@ function renderGeneralTab() {
           <input id="ev-hero-alt" class="form-input" data-event-field="heroImageAlt" value="${escapeHtml(ev.heroImageAlt || '')}" placeholder="Ví dụ: Tập thể phòng Công Nghệ năm 2026" />
         </div>
       </div>
+
+      <div class="form-field" style="margin-top:20px;">
+        <label>Ảnh team treo trang Khởi đầu (tối đa 3 ảnh)</label>
+        <p class="admin-card-desc">Ảnh sẽ được lưu trong thư mục uploads và lắc lư nhẹ trên thiệp mời.</p>
+        <div id="team-photos-list" class="team-photos-admin-list">${(ev.teamPhotos || []).slice(0, 3).map((url, i) => `<div class="team-photo-admin-item"><img src="${escapeHtml(sanitizeImageSrc(url))}" alt="Ảnh team ${i + 1}"/><button type="button" class="btn btn-danger btn-sm" data-remove-team-photo="${i}">${ICONS.trash} Gỡ ảnh</button></div>`).join('')}</div>
+        <label class="btn btn-gold btn-sm" style="color:black;cursor:pointer;margin-top:10px;">${ICONS.upload} Thêm ảnh team<input id="team-photo-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden ${(ev.teamPhotos || []).length >= 3 ? 'disabled' : ''}/></label>
+        <span id="team-photo-status" style="margin-left:10px;font-size:.82rem;color:var(--accent-gold);"></span>
+      </div>
     </div>
 
     <div class="admin-card">
@@ -718,6 +726,35 @@ function bindHeroImageUpload() {
 }
 function bindGeneralTab() {
     bindHeroImageUpload();
+    document.querySelectorAll('[data-remove-team-photo]').forEach((btn) => btn.addEventListener('click', () => {
+        const photos = requireData().event.teamPhotos || [];
+        photos.splice(Number(btn.dataset.removeTeamPhoto), 1);
+        requireData().event.teamPhotos = photos;
+        markDirty(true);
+        renderActiveTab();
+    }));
+    const teamInput = document.getElementById('team-photo-file-input');
+    teamInput?.addEventListener('change', async () => {
+        const file = teamInput.files?.[0];
+        if (!file)
+            return;
+        const status = document.getElementById('team-photo-status');
+        try {
+            if (status)
+                status.textContent = 'Đang tải ảnh…';
+            const uploaded = await uploadHeroImage(file, state.pin, state.storageMode);
+            const photos = requireData().event.teamPhotos || [];
+            if (photos.length < 3)
+                photos.push(uploaded.url);
+            requireData().event.teamPhotos = photos;
+            markDirty(true);
+            renderActiveTab();
+            showToast('Đã thêm ảnh team. Nhớ lưu thay đổi.', 'success');
+        }
+        catch (err) {
+            showToast(err.message || 'Không thể tải ảnh.', 'error');
+        }
+    });
     document.querySelectorAll('[data-event-field]').forEach((el) => {
         const handler = () => {
             const key = el.getAttribute('data-event-field');
