@@ -496,7 +496,7 @@ function renderDashboard() {
         <div class="admin-brand">
           <div class="pin-icon" style="width:40px;height:40px;margin:0;border-radius:12px;">${ICONS.train}</div>
           <div>
-            <div class="admin-brand-title">Quản Trị Thiệp Mời Tất Niên</div>
+            <div class="admin-brand-title">Quản Trị Thiệp Mời Tất Niên <span style="font-size:0.72rem;color:var(--accent-gold);font-weight:700;">TS</span></div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px;">
               <span class="unsaved-pill${state.dirty ? ' is-visible' : ''}" id="unsaved-pill">Có thay đổi chưa lưu</span>
             </div>
