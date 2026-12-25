@@ -1,0 +1,5 @@
+data/config.json
+data/*.tmp
+dist-server/
+node_modules/
+.DS_Store
