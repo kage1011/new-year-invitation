@@ -12,6 +12,7 @@ import type {
   EventData,
   EventInfo,
   HeroImageMode,
+  MusicTrack,
   OutfitGender,
   OutfitStyle,
   OutfitSuggestion,
@@ -24,18 +25,21 @@ import {
   cloneData,
   employeesToCsv,
   escapeHtml,
+  extractYouTubeVideoId,
   findEmployees,
   loadEventData,
   parseEmployeesBulk,
   resetEventData,
   sanitizeHex,
   sanitizeImageSrc,
+  sanitizeUrl,
   saveEventData,
   triggerDownload,
   uploadHeroImage,
   verifyAdminPin
 } from './data.js';
 import { ICONS, renderLocomotiveSvg } from './components/svg-assets.js';
+import { createAudioPlayer, type AudioPlayerController } from './components/audio-player.js';
 import { showToast } from './components/toast.js';
 
 const GENDER_LABELS: Record<OutfitGender, string> = { nam: 'Nam', nu: 'Nữ', unisex: 'Unisex' };
@@ -370,8 +374,10 @@ function renderDressCodeTab(): string {
           <td><code>${escapeHtml(hex.toUpperCase())}</code></td>
           <td>${escapeHtml(c.note || '')}</td>
           <td class="cell-actions">
-            <button type="button" class="btn btn-ghost btn-sm" data-edit-color="${idx}">${ICONS.edit} Sửa</button>
-            <button type="button" class="btn btn-danger btn-sm" data-del-color="${idx}">${ICONS.trash}</button>
+            <div class="cell-actions-inner">
+              <button type="button" class="btn btn-ghost btn-sm" data-edit-color="${idx}" title="Sửa">${ICONS.edit}</button>
+              <button type="button" class="btn btn-danger btn-sm" data-del-color="${idx}" aria-label="Xóa màu">${ICONS.trash}</button>
+            </div>
           </td>
         </tr>
       `;
@@ -387,8 +393,10 @@ function renderDressCodeTab(): string {
           <td>${escapeHtml(STYLE_LABELS[o.style] || o.style)}</td>
           <td>${escapeHtml(o.description)}</td>
           <td class="cell-actions">
-            <button type="button" class="btn btn-ghost btn-sm" data-edit-outfit="${idx}">${ICONS.edit} Sửa</button>
-            <button type="button" class="btn btn-danger btn-sm" data-del-outfit="${idx}">${ICONS.trash}</button>
+            <div class="cell-actions-inner">
+              <button type="button" class="btn btn-ghost btn-sm" data-edit-outfit="${idx}" title="Sửa">${ICONS.edit}</button>
+              <button type="button" class="btn btn-danger btn-sm" data-del-outfit="${idx}" aria-label="Xóa outfit">${ICONS.trash}</button>
+            </div>
           </td>
         </tr>
       `
@@ -447,10 +455,12 @@ function renderScheduleTab(): string {
           <td><span class="badge" style="padding:3px 10px;">${escapeHtml(item.tag || 'Mốc')}</span></td>
           <td>${escapeHtml(item.note || '')}</td>
           <td class="cell-actions">
-            <button type="button" class="btn btn-ghost btn-sm" data-move-sched="${idx}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} aria-label="Di chuyển lên">↑</button>
-            <button type="button" class="btn btn-ghost btn-sm" data-move-sched="${idx}" data-dir="1" ${idx === arr.length - 1 ? 'disabled' : ''} aria-label="Di chuyển xuống">↓</button>
-            <button type="button" class="btn btn-ghost btn-sm" data-edit-sched="${idx}">${ICONS.edit}</button>
-            <button type="button" class="btn btn-danger btn-sm" data-del-sched="${idx}">${ICONS.trash}</button>
+            <div class="cell-actions-inner">
+              <button type="button" class="btn btn-ghost btn-sm" data-move-sched="${idx}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} aria-label="Di chuyển lên">↑</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-move-sched="${idx}" data-dir="1" ${idx === arr.length - 1 ? 'disabled' : ''} aria-label="Di chuyển xuống">↓</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-edit-sched="${idx}" aria-label="Sửa mốc">${ICONS.edit}</button>
+              <button type="button" class="btn btn-danger btn-sm" data-del-sched="${idx}" aria-label="Xóa mốc">${ICONS.trash}</button>
+            </div>
           </td>
         </tr>
       `
@@ -484,16 +494,26 @@ function renderEmployeesTab(): string {
   const rows = filtered
     .map((emp) => {
       const realIndex = all.indexOf(emp);
+      const safePhoto = sanitizeImageSrc(emp.hinhAnh);
       return `
         <tr>
           <td><span class="badge" style="padding:3px 10px;">${escapeHtml(emp.maNV)}</span></td>
           <td><strong>${escapeHtml(emp.hoTen)}</strong></td>
           <td>${emp.tenTiengAnh ? `<span class="badge badge-coral" style="padding:2px 10px;">${escapeHtml(emp.tenTiengAnh)}</span>` : '<span style="color:var(--text-muted);">—</span>'}</td>
           <td>${escapeHtml(emp.boPhan || '')}</td>
-          <td style="max-width:340px;">${escapeHtml(emp.loiNhan || '')}</td>
+          <td>
+            ${
+              safePhoto
+                ? `<img src="${escapeHtml(safePhoto)}" alt="Ảnh ${escapeHtml(emp.hoTen)}" class="emp-thumb-img" />`
+                : `<span class="emp-thumb-empty" title="Dùng ảnh chung hoặc tranh mặc định">${ICONS.image}</span>`
+            }
+          </td>
+          <td style="max-width:320px;">${escapeHtml(emp.loiNhan || '')}</td>
           <td class="cell-actions">
-            <button type="button" class="btn btn-ghost btn-sm" data-edit-emp="${realIndex}">${ICONS.edit} Sửa</button>
-            <button type="button" class="btn btn-danger btn-sm" data-del-emp="${realIndex}">${ICONS.trash}</button>
+            <div class="cell-actions-inner">
+              <button type="button" class="btn btn-ghost btn-sm" data-edit-emp="${realIndex}" aria-label="Sửa ${escapeHtml(emp.hoTen)}">${ICONS.edit}</button>
+              <button type="button" class="btn btn-danger btn-sm" data-del-emp="${realIndex}" aria-label="Xóa ${escapeHtml(emp.hoTen)}">${ICONS.trash}</button>
+            </div>
           </td>
         </tr>
       `;
@@ -505,7 +525,7 @@ function renderEmployeesTab(): string {
       <div class="admin-card-header">
         <div>
           <h2 class="admin-card-title">Danh sách lời nhắn riêng (${all.length} nhân viên)</h2>
-          <p class="admin-card-desc">Hỗ trợ tra cứu theo Mã NV, tên tiếng Việt đầy đủ/ngắn/không dấu và tên tiếng Anh (VD: Vũ Quang Nam • Peter).</p>
+          <p class="admin-card-desc">Hỗ trợ tra cứu theo Mã NV, tên tiếng Việt đầy đủ/ngắn/không dấu, tên tiếng Anh và upload ảnh riêng cho từng thiệp.</p>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <button type="button" class="btn btn-ghost btn-sm" id="btn-bulk-import">${ICONS.upload} Nhập JSON / CSV</button>
@@ -535,11 +555,12 @@ function renderEmployeesTab(): string {
               <th>Họ tên</th>
               <th>Tên tiếng Anh</th>
               <th>Bộ phận</th>
+              <th>Ảnh thiệp</th>
               <th>Lời nhắn riêng</th>
               <th style="width:140px;">Thao tác</th>
             </tr>
           </thead>
-          <tbody>${rows || '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">Không tìm thấy nhân viên nào khớp.</td></tr>'}</tbody>
+          <tbody>${rows || '<tr><td colspan="7" style="text-align:center;color:var(--text-muted);">Không tìm thấy nhân viên nào khớp.</td></tr>'}</tbody>
         </table>
       </div>
     </div>
@@ -616,6 +637,9 @@ function renderDashboard(): void {
         </button>
         <button type="button" class="tab-btn${state.activeTab === 'employees' ? ' is-active' : ''}" data-tab="employees" role="tab">
           ${ICONS.users} Lời nhắn riêng (Nhân viên)
+        </button>
+        <button type="button" class="tab-btn${state.activeTab === 'music' ? ' is-active' : ''}" data-tab="music" role="tab">
+          ${ICONS.music} Nhạc nền (Playlist)
         </button>
       </nav>
 
@@ -722,9 +746,12 @@ function renderActiveTab(): void {
   } else if (state.activeTab === 'schedule') {
     host.innerHTML = renderScheduleTab();
     bindScheduleTab();
-  } else {
+  } else if (state.activeTab === 'employees') {
     host.innerHTML = renderEmployeesTab();
     bindEmployeesTab();
+  } else {
+    host.innerHTML = renderMusicTab();
+    bindMusicTab();
   }
 }
 
@@ -1096,7 +1123,9 @@ function bindEmployeesTab(): void {
     const item: Employee =
       idx !== null
         ? requireData().employees[idx]
-        : { maNV: '', hoTen: '', tenTiengAnh: '', boPhan: '', loiNhan: '' };
+        : { maNV: '', hoTen: '', tenTiengAnh: '', boPhan: '', loiNhan: '', hinhAnh: '' };
+    const safeInitialImg = sanitizeImageSrc(item.hinhAnh);
+
     openModal(
       idx !== null ? 'Chỉnh sửa lời nhắn nhân viên' : 'Thêm nhân viên & lời nhắn',
       `
@@ -1118,6 +1147,29 @@ function bindEmployeesTab(): void {
             <input name="boPhan" class="form-input" value="${escapeHtml(item.boPhan || '')}" placeholder="Backend & Cloud" />
           </div>
           <div class="form-field full-width">
+            <label>Ảnh kỷ niệm treo trên thiệp (tùy chọn)</label>
+            <input type="hidden" name="hinhAnh" id="emp-photo-url-input" value="${escapeHtml(safeInitialImg)}" />
+            <div class="emp-photo-upload-row">
+              <div class="emp-photo-preview" id="emp-photo-preview">
+                ${
+                  safeInitialImg
+                    ? `<img src="${escapeHtml(safeInitialImg)}" alt="Ảnh thiệp" />`
+                    : `<span style="font-size:0.8rem;color:var(--text-muted);">Chưa có ảnh riêng</span>`
+                }
+              </div>
+              <div class="emp-photo-controls">
+                <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+                  ${ICONS.upload} Tải ảnh lên
+                  <input type="file" id="emp-photo-file-input" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+                </label>
+                <button type="button" class="btn btn-danger btn-sm" id="emp-photo-remove-btn" ${safeInitialImg ? '' : 'style="display:none;"'}>
+                  ${ICONS.trash} Gỡ ảnh
+                </button>
+                <span id="emp-photo-status" style="font-size:0.78rem;color:var(--text-muted);">Để trống sẽ dùng ảnh sự kiện hoặc tranh Tết mặc định.</span>
+              </div>
+            </div>
+          </div>
+          <div class="form-field full-width">
             <label>Lời nhắn riêng (loiNhan)</label>
             <textarea name="loiNhan" class="form-textarea" style="min-height:110px;">${escapeHtml(item.loiNhan || '')}</textarea>
           </div>
@@ -1130,7 +1182,8 @@ function bindEmployeesTab(): void {
           hoTen: String(fd.get('hoTen') || '').trim(),
           tenTiengAnh: String(fd.get('tenTiengAnh') || '').trim(),
           boPhan: String(fd.get('boPhan') || '').trim(),
-          loiNhan: String(fd.get('loiNhan') || '').trim()
+          loiNhan: String(fd.get('loiNhan') || '').trim(),
+          hinhAnh: String(fd.get('hinhAnh') || '').trim()
         };
         if (!record.maNV || !record.hoTen) {
           showToast('Vui lòng nhập Mã NV và Họ tên.', 'warning');
@@ -1143,6 +1196,37 @@ function bindEmployeesTab(): void {
         renderActiveTab();
       }
     );
+
+    const hiddenUrlInput = document.getElementById('emp-photo-url-input') as HTMLInputElement | null;
+    const fileInput = document.getElementById('emp-photo-file-input') as HTMLInputElement | null;
+    const previewEl = document.getElementById('emp-photo-preview');
+    const removeBtn = document.getElementById('emp-photo-remove-btn');
+    const statusEl = document.getElementById('emp-photo-status');
+
+    fileInput?.addEventListener('change', async () => {
+      const file = fileInput.files?.[0];
+      if (!file) return;
+      if (statusEl) statusEl.textContent = 'Đang nén và tải ảnh lên...';
+      try {
+        const uploaded = await uploadHeroImage(file, state.pin, state.storageMode);
+        if (hiddenUrlInput) hiddenUrlInput.value = uploaded.url;
+        if (previewEl) previewEl.innerHTML = `<img src="${escapeHtml(uploaded.url)}" alt="Ảnh thiệp" />`;
+        if (removeBtn) removeBtn.style.display = 'inline-flex';
+        if (statusEl) statusEl.textContent = 'Đã tải ảnh xong! Bấm "Áp dụng" và "Lưu thay đổi".';
+      } catch (err) {
+        if (statusEl) statusEl.textContent = (err as Error).message || 'Không thể tải ảnh.';
+        showToast((err as Error).message || 'Lỗi tải ảnh.', 'error');
+      } finally {
+        fileInput.value = '';
+      }
+    });
+
+    removeBtn?.addEventListener('click', () => {
+      if (hiddenUrlInput) hiddenUrlInput.value = '';
+      if (previewEl) previewEl.innerHTML = `<span style="font-size:0.8rem;color:var(--text-muted);">Chưa có ảnh riêng</span>`;
+      removeBtn.style.display = 'none';
+      if (statusEl) statusEl.textContent = 'Đã gỡ ảnh riêng.';
+    });
   };
 
   document.getElementById('btn-add-emp')?.addEventListener('click', () => openEmpModal(null));
@@ -1231,6 +1315,171 @@ function bindEmployeesTab(): void {
       if (textarea) textarea.value = await file.text();
     });
   });
+}
+
+let adminPreviewPlayer: AudioPlayerController | null = null;
+let previewingTrackId: string | null = null;
+
+function stopPreviewAudio(): void {
+  adminPreviewPlayer?.stop();
+  previewingTrackId = null;
+}
+
+function renderMusicTab(): string {
+  const list = requireData().playlist || [];
+  const rows = list
+    .map(
+      (track, idx, arr) => {
+        const isYouTube = extractYouTubeVideoId(track.url) !== null;
+        return `
+        <tr>
+          <td style="font-weight:700;color:var(--accent-gold);width:54px;">#${idx + 1}</td>
+          <td>
+            <strong>${escapeHtml(track.title)}</strong>
+            <span class="badge ${isYouTube ? 'badge-coral' : ''}" style="margin-left:6px;padding:2px 8px;font-size:0.7rem;">
+              ${isYouTube ? 'YouTube' : 'Audio'}
+            </span>
+          </td>
+          <td>${escapeHtml(track.artist || '—')}</td>
+          <td style="max-width:300px;word-break:break-all;font-size:0.82rem;color:var(--text-secondary);">${escapeHtml(track.url)}</td>
+          <td class="cell-actions">
+            <div class="cell-actions-inner">
+              <button type="button" class="btn ${previewingTrackId === track.id ? 'btn-gold' : 'btn-ghost'} btn-sm" data-preview-track="${idx}">
+                ${previewingTrackId === track.id ? '⏸️' : '▶️'}
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" data-move-track="${idx}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} aria-label="Di chuyển lên">↑</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-move-track="${idx}" data-dir="1" ${idx === arr.length - 1 ? 'disabled' : ''} aria-label="Di chuyển xuống">↓</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-edit-track="${idx}" aria-label="Sửa bài nhạc">${ICONS.edit}</button>
+              <button type="button" class="btn btn-danger btn-sm" data-del-track="${idx}" aria-label="Xóa bài nhạc">${ICONS.trash}</button>
+            </div>
+          </td>
+        </tr>
+      `;
+      }
+    )
+    .join('');
+
+  return `
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <div>
+          <h2 class="admin-card-title">${ICONS.music} Danh sách phát nhạc nền (${list.length} bài)</h2>
+          <p class="admin-card-desc">Hỗ trợ cả link <strong>YouTube</strong> (youtu.be, youtube.com/watch, music.youtube.com) lẫn link nhạc trực tiếp (.mp3, .m4a, .ogg). Hết bài tự chuyển và lặp vòng liên tục.</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-add-track">${ICONS.plus} Thêm bài nhạc</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Thứ tự</th>
+              <th>Tên bài hát</th>
+              <th>Nghệ sĩ / Ghi chú</th>
+              <th>Link nhạc (YouTube / URL)</th>
+              <th style="width:240px;">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>${rows || '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">Chưa có bài nhạc nào. Bấm "Thêm bài nhạc" để dán link YouTube hoặc MP3.</td></tr>'}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function bindMusicTab(): void {
+  const openTrackModal = (idx: number | null = null): void => {
+    const list = requireData().playlist || [];
+    const item: MusicTrack =
+      idx !== null ? list[idx] : { id: `trk-${Date.now()}`, title: '', artist: '', url: '' };
+    openModal(
+      idx !== null ? 'Chỉnh sửa bài nhạc' : 'Thêm link nhạc mới',
+      `
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Tên bài hát</label>
+            <input name="title" class="form-input" required value="${escapeHtml(item.title)}" placeholder="Ví dụ: Tết Đong Đầy" />
+          </div>
+          <div class="form-field">
+            <label>Nghệ sĩ / Ghi chú (tùy chọn)</label>
+            <input name="artist" class="form-input" value="${escapeHtml(item.artist || '')}" placeholder="KHOA, Kay Trần..." />
+          </div>
+          <div class="form-field full-width">
+            <label>Link YouTube hoặc Link nhạc trực tiếp (.mp3 / .m4a / .ogg)</label>
+            <input name="url" type="url" class="form-input" required value="${escapeHtml(item.url)}" placeholder="https://youtu.be/... hoặc https://example.com/song.mp3" />
+          </div>
+        </div>
+      `,
+      'Áp dụng',
+      (fd) => {
+        const title = String(fd.get('title') || '').trim();
+        const artist = String(fd.get('artist') || '').trim();
+        const rawUrl = String(fd.get('url') || '').trim();
+        const safeUrl = sanitizeUrl(rawUrl);
+        if (!title || safeUrl === '#') {
+          showToast('Vui lòng nhập tên bài hát và link http/https hợp lệ.', 'warning');
+          return false;
+        }
+        const data = requireData();
+        if (!Array.isArray(data.playlist)) data.playlist = [];
+        const record: MusicTrack = { id: item.id || `trk-${Date.now()}`, title, artist, url: safeUrl };
+        if (idx !== null) data.playlist[idx] = record;
+        else data.playlist.push(record);
+        markDirty(true);
+        renderActiveTab();
+      }
+    );
+  };
+
+  document.getElementById('btn-add-track')?.addEventListener('click', () => openTrackModal(null));
+  document.querySelectorAll('[data-edit-track]').forEach((btn) =>
+    btn.addEventListener('click', () => openTrackModal(Number(btn.getAttribute('data-edit-track'))))
+  );
+  document.querySelectorAll('[data-del-track]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.getAttribute('data-del-track'));
+      const list = requireData().playlist || [];
+      if (list[idx]?.id === previewingTrackId) stopPreviewAudio();
+      list.splice(idx, 1);
+      markDirty(true);
+      renderActiveTab();
+    })
+  );
+  document.querySelectorAll('[data-move-track]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.getAttribute('data-move-track'));
+      const dir = Number(btn.getAttribute('data-dir'));
+      const list = requireData().playlist || [];
+      const target = idx + dir;
+      if (target < 0 || target >= list.length) return;
+      [list[idx], list[target]] = [list[target], list[idx]];
+      markDirty(true);
+      renderActiveTab();
+    })
+  );
+  document.querySelectorAll('[data-preview-track]').forEach((btn) =>
+    btn.addEventListener('click', async () => {
+      const idx = Number(btn.getAttribute('data-preview-track'));
+      const track = (requireData().playlist || [])[idx];
+      if (!track) return;
+      if (previewingTrackId === track.id) {
+        stopPreviewAudio();
+        renderActiveTab();
+        return;
+      }
+      stopPreviewAudio();
+      adminPreviewPlayer = createAudioPlayer([track], {
+        onError(msg) {
+          stopPreviewAudio();
+          showToast(msg, 'error');
+          if (state.activeTab === 'music') renderActiveTab();
+        }
+      });
+      previewingTrackId = track.id;
+      renderActiveTab();
+      await adminPreviewPlayer.toggle();
+    })
+  );
 }
 
 window.addEventListener('beforeunload', (e) => {

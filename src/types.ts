@@ -7,7 +7,14 @@ export type HeroImageMode = 'combined' | 'replace';
 export type OutfitGender = 'nam' | 'nu' | 'unisex';
 export type OutfitStyle = 'nang-dong' | 'lich-su' | 'noi-bat';
 export type ToastType = 'info' | 'success' | 'error' | 'warning';
-export type AdminTabKey = 'general' | 'dresscode' | 'schedule' | 'employees';
+export type AdminTabKey = 'general' | 'dresscode' | 'schedule' | 'employees' | 'music';
+
+export interface MusicTrack {
+  id: string;
+  title: string;
+  artist?: string;
+  url: string;
+}
 
 export interface HighlightItem {
   title: string;
@@ -76,6 +83,8 @@ export interface Employee {
   tenTiengAnh?: string;
   boPhan: string;
   loiNhan: string;
+  /** Đường dẫn ảnh kỷ niệm riêng gắn trên thiệp lời nhắn */
+  hinhAnh?: string;
 }
 
 export interface EventData {
@@ -85,6 +94,8 @@ export interface EventData {
   dressCode: DressCodeInfo;
   schedule: ScheduleItem[];
   employees: Employee[];
+  /** Danh sách link nhạc nền phát tuần tự và lặp vô tận */
+  playlist?: MusicTrack[];
 }
 
 export interface LoadedEventResult {

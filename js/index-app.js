@@ -22,9 +22,29 @@ async function initInvitationApp() {
     if (!appRoot)
         return;
     initCanvasEffects(canvasEl);
-    const audioPlayer = createAudioPlayer();
     const { data } = await loadEventData();
     document.title = `${data.event?.name || 'Chuyến Tàu Tất Niên 2026 → 2027'} — Thiệp Mời`;
+    const audioPlayer = createAudioPlayer(data.playlist || [], {
+        onTrackChange(track) {
+            const btn = document.getElementById('btn-music-toggle');
+            if (btn && track) {
+                btn.title = `Đang phát: ${track.title}${track.artist ? ` — ${track.artist}` : ''}`;
+            }
+        },
+        onError(msg) {
+            showToast(msg, 'warning');
+        },
+        onStateChange(isPlaying) {
+            const btn = document.getElementById('btn-music-toggle');
+            if (!btn)
+                return;
+            btn.classList.toggle('is-active', isPlaying);
+            btn.innerHTML = isPlaying ? ICONS.music : ICONS.musicOff;
+            btn.setAttribute('aria-label', isPlaying ? 'Tắt nhạc nền' : 'Bật nhạc nền');
+            if (!isPlaying)
+                btn.title = 'Bật/tắt nhạc nền';
+        }
+    });
     appRoot.innerHTML = `
     ${renderTrainTopbar(data.event?.shortName || data.event?.name)}
 
@@ -115,12 +135,17 @@ async function initInvitationApp() {
         viewport.scrollLeft = currentCarIndex * viewport.clientWidth;
     });
     const musicBtn = document.getElementById('btn-music-toggle');
-    musicBtn?.addEventListener('click', () => {
-        const isPlaying = audioPlayer.toggle();
-        musicBtn.classList.toggle('is-active', isPlaying);
-        musicBtn.innerHTML = isPlaying ? ICONS.music : ICONS.musicOff;
-        musicBtn.setAttribute('aria-label', isPlaying ? 'Tắt nhạc nền' : 'Bật nhạc nền');
-        showToast(isPlaying ? 'Đã bật nhạc nền lễ hội nhẹ nhàng' : 'Đã tắt nhạc nền', 'info');
+    musicBtn?.addEventListener('click', async () => {
+        const wasPlaying = audioPlayer.isPlaying();
+        const isPlaying = await audioPlayer.toggle();
+        if (isPlaying) {
+            const current = audioPlayer.getCurrentTrack();
+            const label = current ? `Đang phát: ${current.title}` : 'Đã bật nhạc nền';
+            showToast(label, 'success');
+        }
+        else if (wasPlaying) {
+            showToast('Đã tắt nhạc nền', 'info');
+        }
     });
     document.getElementById('btn-copy-link')?.addEventListener('click', async () => {
         const url = window.location.href.split('#')[0];

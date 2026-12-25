@@ -6,45 +6,76 @@
  * - Tên tiếng Anh (VD: Peter)
  * Kèm gợi ý nhanh (autocomplete) ngay khi gõ để chọn tức thì mà không lộ nội dung lời chúc.
  */
-import { escapeHtml, findEmployees } from '../data.js';
-import { ICONS, renderBlossomSvg, renderEnvelopeSealSvg } from './svg-assets.js';
+import { escapeHtml, findEmployees, sanitizeImageSrc } from '../data.js';
+import { ICONS, renderBlossomSvg, renderEnvelopeSealSvg, renderHangingCardArtSvg } from './svg-assets.js';
 import { showToast } from './toast.js';
 function formatEmployeeDisplayName(emp) {
     return emp.tenTiengAnh ? `${emp.hoTen} (${emp.tenTiengAnh})` : emp.hoTen;
 }
-function renderEnvelopeCard(emp, eventName) {
+/** Chọn ảnh treo trên thiệp: ưu tiên ảnh riêng của nhân viên, rồi đến ảnh sự kiện/team, mặc định là tranh SVG Tết 2027 */
+function renderCardHangingPhoto(emp, event) {
+    const candidates = [emp.hinhAnh, event?.heroImageUrl, ...(event?.teamPhotos || [])];
+    const validSrc = candidates.map((u) => sanitizeImageSrc(u)).find(Boolean);
+    const mediaHtml = validSrc
+        ? `<img src="${escapeHtml(validSrc)}" alt="Ảnh kỷ niệm dành cho ${escapeHtml(emp.hoTen)}" loading="lazy" />`
+        : renderHangingCardArtSvg();
     return `
-    <article class="lucky-envelope" aria-label="Lời nhắn riêng dành cho ${escapeHtml(emp.hoTen)}">
-      <div class="envelope-header">
-        <div>
-          <div class="envelope-kicker">Vé Tàu Danh Dự • Lời Nhắn Riêng</div>
-          <div style="font-size:0.86rem;color:#fff8ec;font-weight:600;margin-top:2px;">${escapeHtml(eventName)}</div>
-        </div>
-        <span class="envelope-code">${escapeHtml(emp.maNV)}</span>
+    <figure class="card-hanging-photo" aria-label="Hình ảnh kỷ niệm treo trên thiệp">
+      <span class="photo-clip" aria-hidden="true"></span>
+      <div class="card-photo-inner">${mediaHtml}</div>
+      <figcaption class="card-photo-caption">${emp.hinhAnh ? escapeHtml(emp.maNV) : '2026 → 2027'}</figcaption>
+    </figure>
+  `;
+}
+function renderEnvelopeCard(emp, event) {
+    const eventName = event?.name || 'Chuyến Tàu Tất Niên 2026 → 2027';
+    return `
+    <div class="hanging-card-scene">
+      <div class="hanging-rod" aria-hidden="true">
+        <span class="rod-ornament left"></span>
+        <span class="rod-ornament right"></span>
       </div>
 
-      <div class="envelope-body">
-        <div class="envelope-recipient">
-          <div>
-            <h3 class="envelope-name">
-              ${escapeHtml(emp.hoTen)}
-              ${emp.tenTiengAnh ? `<span class="envelope-en-name">${escapeHtml(emp.tenTiengAnh)}</span>` : ''}
-            </h3>
-            <div class="envelope-dept">${escapeHtml(emp.boPhan || 'Thành viên chuyến tàu')}</div>
+      <div class="hanging-card-sway">
+        <div class="hanging-strings" aria-hidden="true">
+          <span class="hanging-string"></span>
+          <span class="hanging-string"></span>
+        </div>
+
+        <article class="lucky-envelope hanging-greeting-card" aria-label="Lời nhắn riêng dành cho ${escapeHtml(emp.hoTen)}">
+          <div class="envelope-header">
+            <div>
+              <div class="envelope-kicker">Thiệp Thông Điệp • Vé Tàu Danh Dự</div>
+              <div class="envelope-event-name">${escapeHtml(eventName)}</div>
+            </div>
+            <span class="envelope-code">${escapeHtml(emp.maNV)}</span>
           </div>
-          ${renderEnvelopeSealSvg()}
-        </div>
 
-        <div class="envelope-message-card">
-          <p>${escapeHtml(emp.loiNhan || 'Chúc bạn một năm mới 2027 an khang, rực rỡ và tràn đầy niềm vui!')}</p>
-        </div>
-      </div>
+          <div class="envelope-body">
+            <div class="envelope-top-row">
+              <div class="envelope-recipient-info">
+                <h3 class="envelope-name">
+                  ${escapeHtml(emp.hoTen)}
+                  ${emp.tenTiengAnh ? `<span class="envelope-en-name">${escapeHtml(emp.tenTiengAnh)}</span>` : ''}
+                </h3>
+                <div class="envelope-dept">${escapeHtml(emp.boPhan || 'Thành viên chuyến tàu')}</div>
+                <div class="envelope-seal-inline">${renderEnvelopeSealSvg()}</div>
+              </div>
+              ${renderCardHangingPhoto(emp, event)}
+            </div>
 
-      <div class="envelope-footer">
-        <span>Chúc mừng năm mới Đinh Mùi 2027</span>
-        <span style="display:inline-flex;align-items:center;gap:5px;">${ICONS.sparkles} Hẹn gặp tại sảnh tiệc!</span>
+            <div class="envelope-message-card">
+              <p>${escapeHtml(emp.loiNhan || 'Chúc bạn một năm mới 2027 an khang, rực rỡ và tràn đầy niềm vui!')}</p>
+            </div>
+          </div>
+
+          <div class="envelope-footer">
+            <span>Chúc mừng năm mới Đinh Mùi 2027</span>
+            <span style="display:inline-flex;align-items:center;gap:5px;">${ICONS.sparkles} Hẹn gặp tại sảnh tiệc!</span>
+          </div>
+        </article>
       </div>
-    </article>
+    </div>
   `;
 }
 export function renderMessageCar(data) {
@@ -148,7 +179,7 @@ export function bindMessageCarEvents(data) {
     }
     function showEmployee(emp) {
         hideSuggestions();
-        stage.innerHTML = renderEnvelopeCard(emp, data.event?.name || 'Chuyến Tàu Tất Niên 2026 → 2027');
+        stage.innerHTML = renderEnvelopeCard(emp, data.event);
         celebrate();
         showToast(`Đã mở lời nhắn dành cho ${formatEmployeeDisplayName(emp)}!`, 'success');
     }

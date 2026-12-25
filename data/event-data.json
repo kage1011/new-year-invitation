@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-22T17:39:53.166Z",
+  "updatedAt": "2026-12-25T17:32:09.448Z",
   "event": {
     "name": "Chuyến Tàu Tất Niên 2026 → 2027",
     "shortName": "Tất Niên 2026 → 2027",
@@ -18,7 +18,7 @@
     "spiritBadge": "Gắn kết • Bứt phá • Rực rỡ",
     "heroImageUrl": "",
     "heroImageAlt": "Ảnh kỷ niệm Chuyến tàu Tất Niên 2026 → 2027",
-    "heroImageMode": "combined",
+    "heroImageMode": "replace",
     "teamPhotos": [
       "/uploads/hero-1797960582682-4ae8ff85.webp",
       "/uploads/hero-1797961184500-bd2351fe.webp"
@@ -163,56 +163,78 @@
       "hoTen": "Nguyễn Minh Anh",
       "tenTiengAnh": "Mia",
       "boPhan": "Frontend Engineering",
-      "loiNhan": "Cảm ơn Minh Anh vì những giao diện mượt mà và tinh thần tỉ mỉ suốt năm 2026. Chúc bạn bước sang năm 2027 thật nhiều cảm hứng sáng tạo, luôn rạng rỡ và bứt phá mạnh mẽ!"
+      "loiNhan": "Cảm ơn Minh Anh vì những giao diện mượt mà và tinh thần tỉ mỉ suốt năm 2026. Chúc bạn bước sang năm 2027 thật nhiều cảm hứng sáng tạo, luôn rạng rỡ và bứt phá mạnh mẽ!",
+      "hinhAnh": ""
     },
     {
       "maNV": "NV002",
       "hoTen": "Vũ Quang Nam",
       "tenTiengAnh": "Peter",
       "boPhan": "Backend & Cloud",
-      "loiNhan": "Hệ thống chạy êm ru cả mùa cao điểm là nhờ đôi tay vững vàng của Quang Nam (Peter). Chúc anh một năm mới code không bug, deploy một phát ăn ngay và sức khỏe dồi dào!"
+      "loiNhan": "Hệ thống chạy êm ru cả mùa cao điểm là nhờ đôi tay vững vàng của Quang Nam (Peter). Chúc anh một năm mới code không bug, deploy một phát ăn ngay và sức khỏe dồi dào!",
+      "hinhAnh": "/uploads/hero-1798218819086-6508c871.webp"
     },
     {
       "maNV": "NV003",
       "hoTen": "Lê Thảo Vy",
       "tenTiengAnh": "Chloe",
       "boPhan": "Product Design (UI/UX)",
-      "loiNhan": "Mỗi màn hình sản phẩm đều có dấu ấn tinh tế của Thảo Vy. Chúc bạn năm 2027 ngập tràn ý tưởng mới, luôn bình an, vui vẻ và thật nhiều chuyến đi đáng nhớ!"
+      "loiNhan": "Mỗi màn hình sản phẩm đều có dấu ấn tinh tế của Thảo Vy. Chúc bạn năm 2027 ngập tràn ý tưởng mới, luôn bình an, vui vẻ và thật nhiều chuyến đi đáng nhớ!",
+      "hinhAnh": ""
     },
     {
       "maNV": "NV004",
       "hoTen": "Phạm Quốc Bảo",
       "tenTiengAnh": "Ben",
       "boPhan": "QA & Automation",
-      "loiNhan": "Cảm ơn Quốc Bảo đã luôn là tấm lá chắn chắc chắn trước mỗi bản phát hành. Chúc Bảo năm mới 2027 gặp thật nhiều may mắn, tài lộc hanh thông và bách phát bách trúng đêm rút thăm!"
+      "loiNhan": "Cảm ơn Quốc Bảo đã luôn là tấm lá chắn chắc chắn trước mỗi bản phát hành. Chúc Bảo năm mới 2027 gặp thật nhiều may mắn, tài lộc hanh thông và bách phát bách trúng đêm rút thăm!",
+      "hinhAnh": ""
     },
     {
       "maNV": "NV005",
       "hoTen": "Võ Ngọc Hân",
       "tenTiengAnh": "Hannah",
       "boPhan": "Product Management",
-      "loiNhan": "Cảm ơn Ngọc Hân luôn giữ nhịp cho cả đội giữa hàng tá mục tiêu lớn. Chúc bạn sang năm 2027 vạn sự thuận lợi, mỗi roadmap đều về đích sớm và nhiều niềm vui mới!"
+      "loiNhan": "Cảm ơn Ngọc Hân luôn giữ nhịp cho cả đội giữa hàng tá mục tiêu lớn. Chúc bạn sang năm 2027 vạn sự thuận lợi, mỗi roadmap đều về đích sớm và nhiều niềm vui mới!",
+      "hinhAnh": ""
     },
     {
       "maNV": "NV006",
       "hoTen": "Đặng Gia Huy",
       "tenTiengAnh": "Kevin",
       "boPhan": "Mobile Engineering",
-      "loiNhan": "Từ iOS đến Android đều mượt nhờ sự kiên nhẫn của Gia Huy. Chúc Huy năm mới 2027 sức khỏe bền bỉ, tinh thần luôn cháy và đạt được mọi mục tiêu cá nhân!"
+      "loiNhan": "Từ iOS đến Android đều mượt nhờ sự kiên nhẫn của Gia Huy. Chúc Huy năm mới 2027 sức khỏe bền bỉ, tinh thần luôn cháy và đạt được mọi mục tiêu cá nhân!",
+      "hinhAnh": ""
     },
     {
       "maNV": "NV007",
       "hoTen": "Bùi Khánh Linh",
       "tenTiengAnh": "Lynn",
       "boPhan": "Data & Analytics",
-      "loiNhan": "Những con số biết nói của Khánh Linh đã giúp team đi đúng hướng suốt cả năm. Chúc Linh đón Tết Đinh Mùi thật ấm áp, hạnh phúc và rực rỡ như chính nụ cười của bạn!"
+      "loiNhan": "Những con số biết nói của Khánh Linh đã giúp team đi đúng hướng suốt cả năm. Chúc Linh đón Tết Đinh Mùi thật ấm áp, hạnh phúc và rực rỡ như chính nụ cười của bạn!",
+      "hinhAnh": "/uploads/hero-1798218809104-117dd43f.webp"
     },
     {
       "maNV": "NV008",
       "hoTen": "Hoàng Đức Thịnh",
       "tenTiengAnh": "Lucas",
       "boPhan": "DevOps & SRE",
-      "loiNhan": "Cảm ơn Đức Thịnh vì luôn sẵn sàng trực chiến giữ cho dịch vụ ổn định 24/7. Chúc anh năm 2027 thật nhiều thời gian nghỉ ngơi chất lượng, an khang thịnh vượng!"
+      "loiNhan": "Cảm ơn Đức Thịnh vì luôn sẵn sàng trực chiến giữ cho dịch vụ ổn định 24/7. Chúc anh năm 2027 thật nhiều thời gian nghỉ ngơi chất lượng, an khang thịnh vượng!",
+      "hinhAnh": "/uploads/hero-1798218801852-483f94fd.webp"
+    }
+  ],
+  "playlist": [
+    {
+      "id": "trk-1798219419090",
+      "title": "Vạn sự như ý",
+      "artist": "Trúc Nhân",
+      "url": "https://youtu.be/hjYOanJelUs?si=7HFEeL-cK-2kFk16"
+    },
+    {
+      "id": "trk-1798219913326",
+      "title": "tùm lum",
+      "artist": "",
+      "url": "https://youtu.be/FHSEz5hjPI8?si=ncPsVneX1abpOflS"
     }
   ]
 }

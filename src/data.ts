@@ -9,6 +9,7 @@ import type {
   EventData,
   EventInfo,
   LoadedEventResult,
+  MusicTrack,
   StorageMode,
   UploadImageResult,
   VerifyPinResult
@@ -216,7 +217,8 @@ export const DEFAULT_DATA: EventData = {
       boPhan: 'DevOps & SRE',
       loiNhan: 'Cảm ơn Đức Thịnh vì luôn sẵn sàng trực chiến giữ cho dịch vụ ổn định 24/7. Chúc anh năm 2027 thật nhiều thời gian nghỉ ngơi chất lượng, an khang thịnh vượng!'
     }
-  ]
+  ],
+  playlist: []
 };
 
 /** Tạo bản sao sâu an toàn */
@@ -234,7 +236,7 @@ export function escapeHtml(value: unknown): string {
     .replace(/'/g, '&#39;');
 }
 
-/** Chỉ cho phép URL http/https hoặc đường dẫn ảnh tương đối an toàn (/uploads/...) hoặc data:image */
+/** Chỉ cho phép URL http/https hợp lệ */
 export function sanitizeUrl(url: string | undefined): string {
   const trimmed = String(url || '').trim();
   if (!trimmed) return '#';
@@ -247,6 +249,39 @@ export function sanitizeUrl(url: string | undefined): string {
     return '#';
   }
   return '#';
+}
+
+/** Trích xuất Video ID từ các dạng link YouTube (youtu.be, youtube.com/watch, shorts, embed, music.youtube.com) */
+export function extractYouTubeVideoId(url: string | undefined): string | null {
+  const safe = sanitizeUrl(url);
+  if (safe === '#') return null;
+  try {
+    const parsed = new URL(safe);
+    const host = parsed.hostname.replace(/^www\./i, '').toLowerCase();
+    let candidate = '';
+
+    if (host === 'youtu.be') {
+      candidate = parsed.pathname.split('/').filter(Boolean)[0] || '';
+    } else if (
+      host === 'youtube.com' ||
+      host === 'm.youtube.com' ||
+      host === 'music.youtube.com' ||
+      host === 'youtube-nocookie.com'
+    ) {
+      if (parsed.pathname === '/watch') {
+        candidate = parsed.searchParams.get('v') || '';
+      } else {
+        const parts = parsed.pathname.split('/').filter(Boolean);
+        if (parts.length >= 2 && ['shorts', 'embed', 'live', 'v'].includes(parts[0])) {
+          candidate = parts[1];
+        }
+      }
+    }
+
+    return /^[a-zA-Z0-9_-]{11}$/.test(candidate) ? candidate : null;
+  } catch {
+    return null;
+  }
 }
 
 /** Kiểm tra nguồn ảnh đầu tàu hợp lệ (an toàn) */
@@ -423,8 +458,19 @@ export function mergeWithDefaults(partial: unknown): EventData {
           hoTen: String(e.hoTen || '').trim(),
           tenTiengAnh: String(e.tenTiengAnh || '').trim(),
           boPhan: String(e.boPhan || '').trim(),
-          loiNhan: String(e.loiNhan || '').trim()
+          loiNhan: String(e.loiNhan || '').trim(),
+          hinhAnh: String(e.hinhAnh || '').trim()
         }))
+      : [],
+    playlist: Array.isArray(partial.playlist)
+      ? partial.playlist
+          .map((t, i) => ({
+            id: String(t.id || `trk-${i + 1}`),
+            title: String(t.title || '').trim(),
+            artist: String(t.artist || '').trim(),
+            url: String(t.url || '').trim()
+          }))
+          .filter((t) => t.title && t.url)
       : []
   };
 }
@@ -759,9 +805,9 @@ function escapeCsvCell(value: string): string {
   return /[",\n\r]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
 }
 
-/** Xuất danh sách nhân viên ra CSV kèm cột tenTiengAnh (BOM UTF-8 chuẩn Excel) */
+/** Xuất danh sách nhân viên ra CSV kèm cột tenTiengAnh và hinhAnh (BOM UTF-8 chuẩn Excel) */
 export function employeesToCsv(employees: Employee[]): string {
-  const header: Array<keyof Employee> = ['maNV', 'hoTen', 'tenTiengAnh', 'boPhan', 'loiNhan'];
+  const header: Array<keyof Employee> = ['maNV', 'hoTen', 'tenTiengAnh', 'boPhan', 'loiNhan', 'hinhAnh'];
   const rows = (employees || []).map((emp) =>
     header.map((key) => escapeCsvCell(emp[key] || '')).join(',')
   );
@@ -815,7 +861,8 @@ export function parseEmployeesBulk(rawText: string): Employee[] {
           hoTen: String(item.hoTen ?? item.name ?? '').trim(),
           tenTiengAnh: String(item.tenTiengAnh ?? item.englishName ?? item.tenAnh ?? item.nickname ?? '').trim(),
           boPhan: String(item.boPhan ?? item.department ?? '').trim(),
-          loiNhan: String(item.loiNhan ?? item.message ?? '').trim()
+          loiNhan: String(item.loiNhan ?? item.message ?? '').trim(),
+          hinhAnh: String(item.hinhAnh ?? item.image ?? item.photo ?? '').trim()
         };
       })
       .filter((item) => item.maNV && item.hoTen);
@@ -842,10 +889,11 @@ export function parseEmployeesBulk(rawText: string): Employee[] {
       ? firstCells.findIndex((c) => ['tentienganh', 'englishname', 'tenanh', 'nickname'].includes(c))
       : -1,
     boPhan: hasHeader ? firstCells.indexOf('bophan') : 2,
-    loiNhan: hasHeader ? firstCells.indexOf('loinhan') : 3
+    loiNhan: hasHeader ? firstCells.indexOf('loinhan') : 3,
+    hinhAnh: hasHeader ? firstCells.findIndex((c) => ['hinhanh', 'image', 'photo'].includes(c)) : -1
   };
 
-  // Tương thích ngược cả CSV 4 cột (maNV,hoTen,boPhan,loiNhan) lẫn 5 cột có tenTiengAnh
+  // Tương thích ngược cả CSV 4 cột, 5 cột, và 6 cột có hinhAnh
   return dataLines
     .map((line) => {
       const cells = parseCsvLine(line);
@@ -863,7 +911,12 @@ export function parseEmployeesBulk(rawText: string): Employee[] {
           : String(cells[idx.boPhan >= 0 ? idx.boPhan : 2] || '').trim(),
         loiNhan: isFiveColNoHeader
           ? String(cells[4] || '').trim()
-          : String(cells[idx.loiNhan >= 0 ? idx.loiNhan : 3] || '').trim()
+          : String(cells[idx.loiNhan >= 0 ? idx.loiNhan : 3] || '').trim(),
+        hinhAnh: !hasHeader && cells.length >= 6
+          ? String(cells[5] || '').trim()
+          : idx.hinhAnh >= 0
+          ? String(cells[idx.hinhAnh] || '').trim()
+          : ''
       };
     })
     .filter((item) => item.maNV && item.hoTen);

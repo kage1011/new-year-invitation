@@ -208,3 +208,57 @@ export function renderMiniTrainSvg() {
     <circle cx="24" cy="14" r="2.5" fill="#FFD166"/>
   </svg>`;
 }
+/** Tranh minh họa Tết 2027 & Chuyến tàu đêm dành cho ảnh treo trên thiệp lời nhắn */
+export function renderHangingCardArtSvg() {
+    return `
+  <svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minh họa Tết 2027 và chuyến tàu đêm">
+    <defs>
+      <linearGradient id="artSky" x1="0" y1="0" x2="220" y2="150" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#131B3A"/>
+        <stop offset="60%" stop-color="#1F2958"/>
+        <stop offset="100%" stop-color="#3B2145"/>
+      </linearGradient>
+      <radialGradient id="artMoon" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFF5C8"/>
+        <stop offset="70%" stop-color="#FFD166"/>
+        <stop offset="100%" stop-color="#FFD166" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="220" height="150" rx="8" fill="url(#artSky)"/>
+    <!-- Trăng & sao -->
+    <circle cx="164" cy="40" r="24" fill="url(#artMoon)" opacity="0.45"/>
+    <circle cx="164" cy="40" r="13" fill="#FFE8A3"/>
+    <circle cx="36" cy="28" r="1.6" fill="#FFF8EC" opacity="0.8"/>
+    <circle cx="72" cy="18" r="1.2" fill="#FFD166" opacity="0.9"/>
+    <circle cx="112" cy="34" r="1.5" fill="#FFF8EC" opacity="0.7"/>
+    <circle cx="196" cy="24" r="1.4" fill="#FFD166" opacity="0.85"/>
+    <!-- Pháo hoa nhỏ -->
+    <g stroke="#FF7A59" stroke-width="1.5" stroke-linecap="round" opacity="0.9">
+      <line x1="60" y1="48" x2="60" y2="36"/>
+      <line x1="60" y1="48" x2="70" y2="40"/>
+      <line x1="60" y1="48" x2="71" y2="52"/>
+      <line x1="60" y1="48" x2="50" y2="40"/>
+      <line x1="60" y1="48" x2="49" y2="52"/>
+    </g>
+    <circle cx="60" cy="48" r="2.5" fill="#FFD166"/>
+    <!-- Đèn lồng treo -->
+    <line x1="28" y1="0" x2="28" y2="18" stroke="#FFD166" stroke-width="1.5"/>
+    <ellipse cx="28" cy="28" rx="9" ry="11" fill="#FF5A36" stroke="#FFD166" stroke-width="1.4"/>
+    <line x1="28" y1="39" x2="28" y2="47" stroke="#FFD166" stroke-width="1.5"/>
+    <!-- Đồi & đường ray -->
+    <path d="M0 116 Q70 96 140 112 T220 106 L220 150 L0 150 Z" fill="#0E142D"/>
+    <rect x="0" y="128" width="220" height="3" fill="#FFD166" opacity="0.55"/>
+    <!-- Đoàn tàu mini -->
+    <rect x="52" y="102" width="44" height="22" rx="4" fill="#273262" stroke="#FFD166" stroke-width="1.3"/>
+    <rect x="60" y="107" width="10" height="8" rx="2" fill="#FFE8A3"/>
+    <rect x="76" y="107" width="10" height="8" rx="2" fill="#FFE8A3"/>
+    <rect x="102" y="98" width="58" height="26" rx="6" fill="#FF5A36" stroke="#FFD166" stroke-width="1.4"/>
+    <rect x="142" y="88" width="8" height="10" rx="2" fill="#182042" stroke="#FFD166" stroke-width="1.2"/>
+    <circle cx="158" cy="111" r="4" fill="#FFF7CC"/>
+    <circle cx="64" cy="126" r="4.5" fill="#141A38" stroke="#FFD166" stroke-width="1.8"/>
+    <circle cx="84" cy="126" r="4.5" fill="#141A38" stroke="#FFD166" stroke-width="1.8"/>
+    <circle cx="116" cy="126" r="5.5" fill="#141A38" stroke="#FFD166" stroke-width="2"/>
+    <circle cx="144" cy="126" r="5.5" fill="#141A38" stroke="#FFD166" stroke-width="2"/>
+    <text x="18" y="143" fill="#FFD166" font-family="Be Vietnam Pro, sans-serif" font-size="10" font-weight="800" letter-spacing="0.8">TẾT ĐINH MÙI 2027</text>
+  </svg>`;
+}

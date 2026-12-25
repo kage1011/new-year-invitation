@@ -53,7 +53,6 @@ export function renderHeroCar(event: EventInfo): string {
         <div class="carriage-shell">
           <div class="car-blossom-deco" style="top:0;right:26px;opacity:0.65;">${renderLanternSvg(36)}</div>
           <div class="hero-layout">
-            ${teamPhotos ? `<div class="team-hanging-photos" aria-label="Ảnh kỷ niệm của đội ngũ">${teamPhotos}</div>` : ''}
             <div>
               <div class="hero-eyebrow-row">
                 <span class="badge">${ICONS.sparkles} ${escapeHtml(event.organizer || 'Ban Tổ Chức')}</span>
@@ -97,11 +96,14 @@ export function renderHeroCar(event: EventInfo): string {
               </div>
             </div>
 
-            <div class="hero-visual">
-              ${renderHeroVisualContent(event)}
-              <div class="hero-meta-strip">
-                <span class="hero-meta-item">${ICONS.calendar} ${escapeHtml(dt.fullText)}</span>
-                <span class="hero-meta-item">${ICONS.mapPin} ${escapeHtml(event.venueName)}</span>
+            <div class="hero-right-col">
+              ${teamPhotos ? `<div class="team-hanging-photos" aria-label="Ảnh kỷ niệm của đội ngũ">${teamPhotos}</div>` : ''}
+              <div class="hero-visual">
+                ${renderHeroVisualContent(event)}
+                <div class="hero-meta-strip">
+                  <span class="hero-meta-item">${ICONS.calendar} ${escapeHtml(dt.fullText)}</span>
+                  <span class="hero-meta-item">${ICONS.mapPin} ${escapeHtml(event.venueName)}</span>
+                </div>
               </div>
             </div>
           </div>
